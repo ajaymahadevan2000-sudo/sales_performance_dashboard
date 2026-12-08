@@ -1,0 +1,13 @@
+product_id,product_name,category,unit_cost
+P01,Laptop 14 inch,Electronics,41000
+P02,Monitor 24 inch,Electronics,8600
+P03,Wireless Headset,Electronics,2100
+P04,Laser Printer,Electronics,11800
+P05,Ergonomic Chair,Furniture,6900
+P06,Standing Desk,Furniture,15200
+P07,Filing Cabinet,Furniture,4700
+P08,Bookshelf,Furniture,3600
+P09,Copier Paper Box,Supplies,1050
+P10,Ink Cartridge,Supplies,900
+P11,Notebook Pack,Supplies,210
+P12,Desk Organiser,Supplies,330
