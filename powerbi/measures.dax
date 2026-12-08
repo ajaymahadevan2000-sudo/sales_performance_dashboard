@@ -1,0 +1,25 @@
+// Create each of these as a measure on the sales_clean table.
+
+Total Revenue = SUM ( sales_clean[revenue] )
+
+Total Profit = SUM ( sales_clean[profit] )
+
+Profit Margin = DIVIDE ( [Total Profit], [Total Revenue] )
+
+Orders = DISTINCTCOUNT ( sales_clean[order_id] )
+
+Average Order Value = DIVIDE ( [Total Revenue], [Orders] )
+
+Revenue Last Year = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Revenue Growth = DIVIDE ( [Total Revenue] - [Revenue Last Year], [Revenue Last Year] )
+
+// Targets are yearly per region, so match them to the years and regions on screen.
+Target Revenue =
+CALCULATE (
+    SUM ( targets[target_revenue] ),
+    TREATAS ( VALUES ( 'Date'[Year] ), targets[year] ),
+    TREATAS ( VALUES ( sales_clean[region] ), targets[region] )
+)
+
+Target Achieved = DIVIDE ( [Total Revenue], [Target Revenue] )
